@@ -1,6 +1,6 @@
 # Christmas Tree Touch & Gesture
 
-一个由 Three.js 和 MediaPipe 构建的 3D 粒子圣诞树页面，支持触控、摄像头手势和照片上传，并针对微信内置浏览器做了入口与安全区适配。
+一个由 Three.js 和 MediaPipe 构建的 3D 粒子圣诞树页面，内置 6 张回忆照片，支持触控、摄像头手势和继续上传照片，并针对微信内置浏览器做了入口与安全区适配。
 
 ## 微信访问
 
@@ -14,6 +14,7 @@ https://shaoyesy.github.io/christmas-tree-touch-gesture/
 
 - [打开圣诞树页面](index.html)
 - [背景音乐](audio/christmas.mp3)
+- 内置回忆照片：`photos/memory-01.jpg` 至 `photos/memory-06.jpg`
 
 ## 本地运行
 

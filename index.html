@@ -676,7 +676,7 @@
             <div class="entry-tree" aria-hidden="true">🎄</div>
             <p class="entry-kicker">A Christmas Wish For You</p>
             <h2 class="entry-title" id="wechat-entry-title">Merry Christmas</h2>
-            <p class="entry-copy">轻触进入这棵会呼吸的 3D 圣诞树，拖动旋转，也可以挂上你的照片。</p>
+            <p class="entry-copy">轻触进入这棵会呼吸的 3D 圣诞树，六张珍藏回忆已经挂在树间。</p>
             <button id="wechat-enter-btn" type="button">轻触开启 · 圣诞树</button>
             <p class="entry-note">建议开启声音 · 摄像头手势需在浏览器中授权</p>
         </div>
@@ -836,7 +836,14 @@
             preload: {
                 autoScanLocal: false,
                 scanCount: 0,
-                images: []
+                images: [
+                    './photos/memory-01.jpg',
+                    './photos/memory-02.jpg',
+                    './photos/memory-03.jpg',
+                    './photos/memory-04.jpg',
+                    './photos/memory-05.jpg',
+                    './photos/memory-06.jpg'
+                ]
             }
         };
 
@@ -1662,6 +1669,26 @@
 // -->
         function loadPredefinedImages() {
             const loader = new THREE.TextureLoader();
+            CONFIG.preload.images.forEach((imagePath, index) => {
+                loader.load(
+                    imagePath,
+                    (texture) => {
+                        texture.colorSpace = THREE.SRGBColorSpace;
+                        texture.anisotropy = Math.min(
+                            8,
+                            renderer.capabilities.getMaxAnisotropy()
+                        );
+                        addPhotoToScene(texture);
+                    },
+                    undefined,
+                    (error) => {
+                        console.warn(
+                            `Published memory photo ${index + 1} could not be loaded.`,
+                            error
+                        );
+                    }
+                );
+            });
             if (CONFIG.preload.autoScanLocal) {
                 for (let i = 1; i <= CONFIG.preload.scanCount; i++) {
                     const pathJpg = `./images/(${i}).jpg`;
